@@ -1,0 +1,17 @@
+name: Portfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both pages in Chrome
+        run: |
+          python -m venv /tmp/site-tests
+          /tmp/site-tests/bin/pip install playwright==1.56.0
+          /tmp/site-tests/bin/python tests/smoke.py
